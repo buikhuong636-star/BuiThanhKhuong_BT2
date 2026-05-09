@@ -1,0 +1,449 @@
+@charset "utf-8";
+/* =============================================================================== */
+/* CSS DOCUMENT - STYLE_1.CSS - TRANG WEB CONCEIT                                */
+/* Chứa tất cả các style CSS để thiết kế giao diện trang web                     */
+/* =============================================================================== */
+
+/* Import font Raleway từ Google Fonts - được sử dụng cho toàn bộ trang */
+@import url('https://fonts.googleapis.com/css?family=Raleway:300,400,600,700,800&display=swap');
+
+/* =============================================================================== */
+/* 1. STYLE CƠ BẢN CHO THẺ BODY                                                  */
+/* =============================================================================== */
+body
+{
+    /* Font chính của trang web */
+    font-family: 'Raleway', sans-serif;
+    /* Kích thước chữ mặc định */
+    font-size: 16px;
+    /* Chiều cao dòng chữ */
+    line-height: 30px;
+    /* Màu chữ xám */
+    color: #777777;
+}
+
+/* =============================================================================== */
+/* 2. STYLE NAVBAR (THANH ĐIỀU HƯỚNG)                                            */
+/* =============================================================================== */
+.navbar
+{
+    /* Nền trắng */
+    background-color: #ffffff;
+    /* Bóng nhẹ dưới navbar để tách biệt */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    /* Khoảng cách trên dưới */
+    padding: 15px 0;
+}
+
+/* Style cho các link trong navbar */
+.navbar-light .navbar-nav .nav-link
+{
+    /* Màu chữ xám đen */
+    color: #272727;
+    /* Độ đậm chữ */
+    font-weight: 600;
+    /* Kích thước chữ nhỏ */
+    font-size: 12px;
+    /* Khoảng cách trái phải */
+    margin: 0 5px;
+}
+
+/* Style khi di chuột vào link hoặc link đang active */
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active
+{
+    /* Màu chữ trắng */
+    color: white;
+    /* Nền đỏ (Conceit brand color) */
+    background-color: #ff3c41;
+    /* Khoảng cách bên trong button */
+    padding: 8px 15px;
+    /* Góc bo tròn */
+    border-radius: 4px;
+}
+
+/* =============================================================================== */
+/* 3. STYLE CAROUSEL/SLIDER (HÌNH CHUYỂN ĐỘNG)                                   */
+/* =============================================================================== */
+.carousel
+{
+    /* Đảm bảo carousel có position relative để children có thể absolute */
+    position: relative;
+    /* Overflow hidden để ảnh không tràn ra ngoài */
+    overflow: hidden;
+}
+
+/* Style các carousel item */
+.carousel-item
+{
+    /* Chiều cao mặc định */
+    min-height: 500px;
+    /* Transition mượt khi chuyển ảnh */
+    transition: opacity 0.6s ease-in-out;
+}
+
+.carousel .carousel-inner img
+{
+    /* Chiều rộng 100% khít container */
+    width: 100%;
+    /* Chiều cao cố định để ảnh không bị biến dạng */
+    height: 500px;
+    /* object-fit: cover sẽ cắt ảnh để lấp đầy container */
+    object-fit: cover;
+    /* Đảm bảo ảnh hiển thị đúng */
+    display: block;
+}
+
+/* Style carousel indicators (các chấm chỉ báo) */
+.carousel-indicators
+{
+    /* Căn giữa indicators */
+    margin-bottom: 20px;
+}
+
+.carousel-indicators li
+{
+    /* Kích thước chấm chỉ báo */
+    width: 15px;
+    height: 15px;
+    /* Hình tròn */
+    border-radius: 50%;
+    /* Màu nền mặc định */
+    background-color: rgba(255, 255, 255, 0.5);
+    /* Border đen nhạt */
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    /* Transition khi hover */
+    transition: all 0.3s ease;
+    /* Cursor con trỏ */
+    cursor: pointer;
+}
+
+.carousel-indicators li.active
+{
+    /* Chấm active có màu trắng đầy đủ */
+    background-color: white;
+    /* Border đậm hơn */
+    border-color: #333;
+}
+
+.carousel-indicators li:hover
+{
+    /* Khi hover, chấm sáng hơn */
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Style cho nút control carousel */
+.carousel-control-prev,
+.carousel-control-next
+{
+    /* Đảm bảo visible và clickable */
+    display: flex !important;
+    /* Căn giữa icon */
+    align-items: center;
+    justify-content: center;
+    /* Background với opacity */
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    /* Hover effect */
+    transition: background-color 0.3s ease;
+    /* Opacity ban đầu */
+    opacity: 0.7;
+    /* Chiều rộng nút */
+    width: 60px;
+    /* Chiều cao nút */
+    height: 60px;
+    /* Căn giữa theo chiều dọc */
+    top: 50%;
+    transform: translateY(-50%);
+    /* Border none */
+    border: none;
+    /* Z-index cao để ngang trên ảnh */
+    z-index: 2;
+    /* Con trỏ chuột */
+    cursor: pointer;
+}
+
+/* Nút "quay lại" - bên trái */
+.carousel-control-prev
+{
+    /* Cách từ bên trái */
+    left: 20px;
+}
+
+/* Nút "tiếp theo" - bên phải */
+.carousel-control-next
+{
+    /* Cách từ bên phải */
+    right: 20px;
+}
+
+/* Style khi hover nút control */
+.carousel-control-prev:hover,
+.carousel-control-next:hover
+{
+    /* Làm background đậm hơn khi hover */
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    /* Opacity đầy đủ khi hover */
+    opacity: 1;
+}
+
+/* Style khi focus nút control (accessibility) */
+.carousel-control-prev:focus,
+.carousel-control-next:focus
+{
+    /* Focus outline */
+    outline: 2px solid white;
+    /* Outline offset */
+    outline-offset: 2px;
+}
+
+/* Style icon của nút control */
+.carousel-control-prev-icon,
+.carousel-control-next-icon
+{
+    /* Đảm bảo icon hiển thị */
+    display: block !important;
+    /* Kích thước icon */
+    width: 30px;
+    height: 30px;
+    /* Sử dụng SVG icon từ Bootstrap */
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    /* Lọc để icon trắng */
+    filter: brightness(0) invert(1);
+}
+
+/* =============================================================================== */
+/* 4. STYLE TIÊU ĐỀ "ABOUT US"                                                   */
+/* =============================================================================== */
+.title
+{
+    /* Kích thước chữ lớn */
+    font-size: 40px;
+    /* Căn giữa chữ */
+    text-align: center;
+    /* Font chính */
+    font-family: 'Raleway', sans-serif;
+    /* Độ đậm 700 = bold */
+    font-weight: 700;
+    /* Màu chữ đen */
+    color: #1b1b1b;
+    /* Khoảng cách giữa các chữ */
+    letter-spacing: 2px;
+    /* Khoảng cách trên dưới */
+    padding: 60px 0 30px 0;
+}
+
+/* =============================================================================== */
+/* 5. STYLE PHẦN ABOUT (GIỚI THIỆU)                                              */
+/* =============================================================================== */
+.about-img
+{
+    /* Chiều rộng 100% */
+    width: 100%;
+}
+
+/* Style ảnh bên trong .about-img */
+.about-img img
+{
+    /* Chiều rộng khít container */
+    width: 100%;
+    /* Chiều cao tự động giữ tỉ lệ ảnh */
+    height: auto;
+}
+
+/* Style heading h3 trong phần about */
+.about-content h3
+{
+    /* Kích thước chữ */
+    font-size: 26px;
+    /* Font chính */
+    font-family: 'Raleway', sans-serif;
+    /* Độ đậm */
+    font-weight: 700;
+    /* Màu chữ */
+    color: #3c3c3c;
+    /* Khoảng cách dưới heading */
+    margin-bottom: 20px;
+}
+
+/* Style đoạn văn bản trong phần about */
+.about-content p
+{
+    /* Kích thước chữ nhỏ hơn */
+    font-size: 14px;
+    /* Màu chữ xám */
+    color: #777777;
+    /* Chiều cao dòng */
+    line-height: 28px;
+    /* Khoảng cách dưới */
+    margin-bottom: 15px;
+}
+
+/* =============================================================================== */
+/* 6. STYLE NÚT "READ MORE"                                                       */
+/* =============================================================================== */
+.about-content button
+{
+    /* Không có nền */
+    background: none;
+    /* Đường viền màu xanh dương nhạt */
+    border: 3px solid #76daff;
+    /* Kích thước chữ */
+    font-size: 12px;
+    /* Font chính */
+    font-family: 'Raleway', sans-serif;
+    /* Độ đậm */
+    font-weight: 700;
+    /* Màu chữ */
+    color: #3c3c3c;
+    /* Khoảng cách bên trong */
+    padding: 10px 30px;
+    /* Con trỏ chuột thành hình tay */
+    cursor: pointer;
+    /* Hiệu ứng mượt khi hover */
+    transition: all 0.3s ease;
+}
+
+/* Style nút khi di chuột vào */
+.about-content button:hover
+{
+    /* Nền xanh dương */
+    background-color: #76daff;
+    /* Chữ trắng */
+    color: white;
+}
+
+/* =============================================================================== */
+/* 7. STYLE ĐƯỜNG KẺ NGANG PHÂN TÁCH                                              */
+/* =============================================================================== */
+.line
+{
+    /* Chiều cao 1px = đường rất mỏng */
+    height: 1px;
+    /* Màu xám nhạt */
+    background: #e0e0e0;
+    /* Khoảng cách trên dưới */
+    margin: 40px auto;
+}
+
+/* =============================================================================== */
+/* 8. STYLE SERVICES (DỊCH VỤ) - ICON VÀ NỘI DUNG                                */
+/* =============================================================================== */
+.service_icon
+{
+    /* Căn giữa icon */
+    text-align: center;
+    /* Khoảng cách dưới icon */
+    margin-bottom: 15px;
+}
+
+/* Style icon FontAwesome */
+.service_icon i
+{
+    /* Kích thước icon lớn */
+    font-size: 40px;
+    /* Màu xanh dương (Conceit brand color) */
+    color: #76daff;
+    /* Hiển thị dạng inline-block để có thể căn chỉnh */
+    display: inline-block;
+}
+
+/* Style heading h4 trong dịch vụ */
+.service_content h4
+{
+    /* Kích thước chữ */
+    font-size: 18px;
+    /* Màu chữ xám đen */
+    color: #222222;
+    /* Font chính */
+    font-family: 'Raleway', sans-serif;
+    /* Độ đậm */
+    font-weight: 700;
+    /* Khoảng cách giữa chữ */
+    letter-spacing: 1px;
+    /* Khoảng cách dưới */
+    margin-bottom: 10px;
+}
+
+/* Style đoạn văn trong dịch vụ */
+.service_content p
+{
+    /* Kích thước chữ */
+    font-size: 14px;
+    /* Màu chữ xám */
+    color: #777777;
+    /* Font chính */
+    font-family: 'Raleway', sans-serif;
+    /* Chiều cao dòng */
+    line-height: 24px;
+}
+
+/* =============================================================================== */
+/* 9. STYLE CONTAINER (KHUNG CHỨA NỘI DUNG)                                      */
+/* =============================================================================== */
+.container
+{
+    /* Chiều rộng tối đa */
+    max-width: 1200px;
+    /* Khoảng cách trái phải */
+    padding: 0 20px;
+}
+
+/* Style logo trong navbar */
+.navbar-brand img
+{
+    /* Chiều cao cố định */
+    height: 50px;
+    /* Chiều rộng tự động giữ tỉ lệ */
+    width: auto;
+}
+
+/* =============================================================================== */
+/* 10. RESPONSIVE DESIGN - MEDIA QUERIES (CẤU HÌNH HIỂN THỊ TRÊN CÁC THIẾT BỊ)  */
+/* =============================================================================== */
+
+/* Style cho màn hình trung bình và nhỏ (dưới 992px - iPad, tablet) */
+@media screen and (max-width:992px)
+{
+    /* Căn giữa ảnh và nội dung about */
+    .about-img , .about-content
+    {
+        text-align: center;
+    }
+
+    /* Giảm khoảng cách dưới icon service trên mobile */
+    .service_icon
+    {
+        margin-bottom: 10px;
+    }
+}
+
+/* Style cho màn hình rất nhỏ (dưới 700px - điện thoại) */
+@media screen and (max-width:700px)
+{
+    /* Logo navbar chiều rộng tự động */
+    .navbar-light .navbar-brand
+    {
+        width: auto;
+    }
+
+    /* Thêm khoảng cách dưới ảnh about */
+    .about-img
+    {
+        margin-bottom: 20px;
+    }
+
+    /* Giảm kích thước tiêu đề trên mobile */
+    .title
+    {
+        font-size: 28px;
+        padding: 40px 0 20px 0;
+    }
+
+    /* Giảm kích thước heading h3 trong about */
+    .about-content h3
+    {
+        font-size: 20px;
+    }
+}

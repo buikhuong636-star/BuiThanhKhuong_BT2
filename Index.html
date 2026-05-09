@@ -1,0 +1,263 @@
+<!doctype html>
+<html>
+<head>
+    <!-- Khai báo loại tài liệu và mã ký tự -->
+    <meta charset="utf-8">
+    <title>Conceit - Web Design</title>
+    <!-- Viewport: cấu hình hiển thị trên các thiết bị mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Bootstrap 5.3.8 CSS - Framework CSS cho giao diện responsive -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- CSS tùy chỉnh của riêng trang web -->
+    <link rel="stylesheet" href="Style_1.css">
+    <!-- Font Awesome 4.7 - Thư viện icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+    <!-- ============= NAVBAR (THANH ĐIỀU HƯỚNG) ============= -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <!-- Logo của công ty -->
+            <a href="#" class="navbar-brand">
+                <img src="image/logo.png" alt="logo">
+            </a>
+
+            <!-- Nút toggle menu cho mobile (hiển thị khi màn hình nhỏ) -->
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu điều hướng chính -->
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto text-uppercase">
+                    <!-- "ms-auto" đẩy menu sang phải; "text-uppercase" viết hoa tất cả chữ -->
+
+                    <!-- Mục HOME - đang active (hiển thị nền đỏ) -->
+                    <li class="nav-item active">
+                        <a class="nav-link active" href="#">home</a>
+                    </li>
+
+                    <!-- Các mục điều hướng khác -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">about</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">portfolio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">contact</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">dropdown</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============= CAROUSEL/SLIDER (HÌNH CHUYỂN ĐỘNG) ============= -->
+    <div class="container-fluid">
+
+        <div class="carousel slide" id="slider">
+            <!-- id="slider" để xác định carousel này; class="slide" cho hiệu ứng chuyển động -->
+
+            <!-- Các chấm chỉ báo slide (dùng để chỉ số ảnh đang xem) -->
+            <ol class="carousel-indicators">
+                <!-- data-bs-slide-to="0" tương ứng với ảnh thứ 1, "1" là ảnh thứ 2, v.v... -->
+                <li data-bs-target="#slider" data-bs-slide-to="0" class="active"></li>
+                <li data-bs-target="#slider" data-bs-slide-to="1"></li>
+                <li data-bs-target="#slider" data-bs-slide-to="2"></li>
+                <li data-bs-target="#slider" data-bs-slide-to="3"></li>
+            </ol>
+
+            <!-- Chứa toàn bộ các ảnh -->
+            <div class="carousel-inner">
+
+                <!-- Ảnh 1 - active: ảnh này sẽ hiển thị đầu tiên -->
+                <div class="carousel-item active">
+                    <img src="image/slider1.png">
+                </div>
+
+                <!-- Ảnh 2 -->
+                <div class="carousel-item">
+                    <img src="image/slider2.png">
+                </div>
+
+                <!-- Ảnh 3 -->
+                <div class="carousel-item">
+                    <img src="image/slider3.png">
+                </div>
+
+                <!-- Ảnh 4 -->
+                <div class="carousel-item">
+                    <img src="image/slider4.png">
+                </div>
+
+            </div>
+
+            <!-- Nút mũi tên "tiếp theo" để chuyển sang ảnh tiếp theo -->
+            <button class="carousel-control-next" type="button" data-bs-target="#slider" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+            <!-- Nút mũi tên "quay lại" để xem ảnh trước đó -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#slider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Xóa kiểu float (dọn dẹp CSS) -->
+    <div class="clearfix"></div>
+
+    <!-- ============= PHẦN ABOUT US (GIỚI THIỆU) ============= -->
+    <div class="container">
+
+        <div class="row">
+
+            <!-- Tiêu đề "About Us" - chiếm toàn bộ chiều rộng -->
+            <div class="col-12 title">
+                <p>About Us</p>
+            </div>
+
+            <!-- Ảnh bên trái (trên desktop) / trên cùng (trên mobile) -->
+            <!-- col-xl-6: chiếm nửa chiều rộng trên màn hình rất lớn (XL) -->
+            <!-- order-xl-1: hiển thị ở vị trí 1 trên XL; order-md-2: hiển thị ở vị trí 2 trên desktop vừa -->
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 
+                        order-xl-1 order-lg-1 order-md-2 order-sm-2 about-img">
+
+                <img src="image/img_about.png">
+
+            </div>
+
+            <!-- Nội dung bên phải (trên desktop) / dưới (trên mobile) -->
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 
+                        order-xl-2 order-lg-2 order-md-1 order-sm-1 about-content">
+
+                <!-- Tiêu đề chính -->
+                <h3>Working to build a better web design</h3>
+
+                <!-- Đoạn văn bản 1 -->
+                <p>
+                    Pellentesque convallis diam consequat magna vulputate malesuada.
+                    Cras a ornare elit. Nulla viverra pharetra sem, eget pulvinar neque pharetra ac.
+                </p>
+
+                <!-- Đoạn văn bản 2 -->
+                <p>
+                    Lorem Ipsum convallis diam consequat magna vulputate malesuada.
+                    Cras a ornare elit. Nulla viverra pharetra sem, eget pulvinar neque pharetra ac.
+                </p>
+
+                <!-- Nút bấm "Đọc thêm" -->
+                <button>READ MORE</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Đường kẻ ngang để phân tách các section -->
+    <div class="line"></div>
+
+    <!-- ============= PHẦN SERVICES (DỊCH VỤ) ============= -->
+    <div class="container">
+
+        <div class="row">
+
+            <!-- DỊCH VỤ 1: Digital Solutions -->
+            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                <!-- col-xl-4: chiếm 1/3 chiều rộng trên màn hình lớn; sm-12: chiếm toàn bộ trên mobile -->
+
+                <div class="row">
+
+                    <!-- Icon dịch vụ - bên trái -->
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 service_icon">
+                        <!-- <i class="fa fa-laptop"></i>: biểu tượng laptop từ Font Awesome -->
+                        <i class="fa fa-laptop"></i>
+                    </div>
+
+                    <!-- Nội dung dịch vụ - bên phải -->
+                    <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 service_content">
+                        <h4>Digital Solutions</h4>
+                        <p>
+                            Lorem Ipsum is simply text the printing and typesetting standard industry.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DỊCH VỤ 2: Digital Solutions -->
+            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+
+                <div class="row">
+
+                    <!-- Icon dịch vụ -->
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 service_icon">
+                        <!-- <i class="fa fa-pencil-square-o"></i>: biểu tượng bút chì -->
+                        <i class="fa fa-pencil-square-o"></i>
+                    </div>
+
+                    <!-- Nội dung dịch vụ -->
+                    <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 service_content">
+                        <h4>Digital Solutions</h4>
+                        <p>
+                            Lorem Ipsum is simply text the printing and typesetting standard industry.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DỊCH VỤ 3: Digital Solutions -->
+            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+
+                <div class="row">
+
+                    <!-- Icon dịch vụ -->
+                    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 service_icon">
+                        <!-- <i class="fa fa-newspaper-o"></i>: biểu tượng báo chí -->
+                        <i class="fa fa-newspaper-o"></i>
+                    </div>
+
+                    <!-- Nội dung dịch vụ -->
+                    <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 service_content">
+                        <h4>Digital Solutions</h4>
+                        <p>
+                            Lorem Ipsum is simply text the printing and typesetting standard industry.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============= JAVASCRIPT BOOTSTRAP ============= -->
+    <!-- Script này cung cấp tất cả chức năng Bootstrap (carousel, navbar toggle, v.v...) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDzlPDZMwNdH7q4uOhvDl0XRTm1aLknk68DQtMB5cfHFGfAw5n7gABBmY2" crossorigin="anonymous"></script>
+    
+    <!-- ============= JAVASCRIPT TỰ CHỈNH CHO CAROUSEL ============= -->
+    <!-- File này xử lý tất cả các chức năng của carousel (click nút mũi tên, indicator, v.v) -->
+    <script src="carousel.js"></script>
+
+</body>
+</html>
